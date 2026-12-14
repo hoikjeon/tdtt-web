@@ -1,45 +1,27 @@
-import dynamic from "next/dynamic";
-import Header from "@/components/Header";
-import Intro from "@/components/Intro";
-import ProblemSection from "@/components/ProblemSection";
-import AgitationSection from "@/components/AgitationSection";
-import ScrollMarquee from "@/components/ScrollMarquee";
-import Footer from "@/components/Footer";
+import ConsultBand from "@/components/contact/ConsultBand";
+import Hero from "@/components/home/Hero";
+// import Partners from "@/components/home/Partners";
+import Principles from "@/components/home/Principles";
+import Promises from "@/components/home/Promises";
+import ServicesSlider from "@/components/home/ServicesSlider";
+import Voices from "@/components/home/Voices";
+import WorksSlider from "@/components/home/WorksSlider";
+import { WorkViewerProvider } from "@/components/ui/WorkViewer";
 
-const ServiceBento = dynamic(() => import("@/components/ServiceBento"));
-const CostComparison = dynamic(() => import("@/components/CostComparison"));
-const VisionSection = dynamic(() => import("@/components/VisionSection"));
-const FAQSection = dynamic(() => import("@/components/FAQSection"));
-const ProcessSection = dynamic(() => import("@/components/ProcessSection"));
-const PromotionSection = dynamic(() => import("@/components/PromotionSection"));
-const ShowcaseSection = dynamic(() => import("@/components/ShowcaseSection"));
-const PricingContactWrapper = dynamic(() => import("@/components/PricingContactWrapper"));
-
-export default async function Home() {
+export default function HomePage() {
   return (
-    <>
-      <main>
-        <div className="relative" data-header-theme="dark"><ShowcaseSection /></div>
-        <div className="relative" data-header-theme="light">
-          <Intro />
-          <ScrollMarquee />
-          <ProblemSection />
-        </div>
-        <div className="relative" data-header-theme="dark"><AgitationSection /></div>
-        <div className="relative" data-header-theme="light">
-          <ServiceBento />
-          <CostComparison />
-          <ProcessSection />
-        </div>
-        <div className="relative" data-header-theme="light"><VisionSection /></div>
-        <div className="relative" data-header-theme="light"><FAQSection /></div>
-        <div className="relative" data-header-theme="dark"><PromotionSection /></div>
-        <div className="relative" data-header-theme="dark">
-          <PricingContactWrapper />
-        </div>
+    <WorkViewerProvider>
+      <main id="main">
+        <Hero />
+        <WorksSlider />
+        <Principles />
+        <Promises />
+        <ServicesSlider />
+        <Voices />
+        {/* 숨김: 함께하는 병원과 네트워크(임시 로고·메디컬 EU). 다시 보이게 하려면 이 줄과 위 import의 주석을 풀면 됨
+        <Partners /> */}
+        <ConsultBand />
       </main>
-      <Footer />
-      <Header />
-    </>
+    </WorkViewerProvider>
   );
 }
